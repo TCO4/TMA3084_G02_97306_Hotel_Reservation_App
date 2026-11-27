@@ -14,14 +14,30 @@ A Flutter-based Hotel Reservation App developed for TMA3084 Software Engineering
 - Optional breakfast selection
 - Hotel policy agreement
 - Expandable room list
+- Responsive booking form layout
+- Animated room preference selection
+- Animated breakfast selection card
 
-## Technologies Used
+## UI Enhancements
 
-- Flutter
-- Dart
-- Material Design 3
-- GitHub Actions
-- Flutter Test
+The booking form interface was customised with:
+
+- Navy and teal colour theme
+- Centred booking card with rounded corners
+- Improved spacing and form organisation
+- Icons for input fields and booking controls
+- Organised Guest Information and Reservation Details sections
+- Animated room selection label using `AnimatedSwitcher`
+- Animated breakfast card using `AnimatedContainer`
+
+## Technology Stack
+
+- **Framework:** Flutter
+- **Programming Language:** Dart
+- **Testing:** Flutter Test (`flutter_test`)
+- **Code Analysis:** Flutter Analyze
+- **CI/CD:** GitHub Actions
+- **Version Control:** Git and GitHub
 
 ## Project Structure
 
@@ -34,67 +50,51 @@ lib/
 └── validators.dart
 
 test/
-├── validators_test.dart
 ├── booking_form_test.dart
-└── room_list_test.dart
+├── room_list_test.dart
+└── validators_test.dart
 
 .github/
 └── workflows/
     └── ci.yml
 ```
 
-## Testing
+## Requirements and Validation
 
-Automated testing is implemented using Flutter's testing framework.
+The application implements REQ-12: Reserve a room only after the guest enters valid details.
 
-| Test File | Tests |
+The five acceptance criteria cover:
+
+- **AC1:** Empty form validation
+- **AC2:** Invalid phone number validation
+- **AC3:** Name length validation
+- **AC4:** Successful booking and navigation to the room list
+- **AC5:** Clearing the name validation error after correcting the input
+
+## Testing and Quality Assurance
+
+Automated tests are implemented using Flutter's `flutter_test` package.
+
+| Quality Metric | Result |
 |---|---:|
-| validators_test.dart | 14 |
-| booking_form_test.dart | 5 |
-| room_list_test.dart | 2 |
-| **Total** | **21** |
+| Total automated tests | 23 |
+| Tests passed | 23 |
+| Tests failed | 0 |
+| Code coverage | 92.35% |
+| Flutter analysis | No issues found |
 
-### Test Coverage
+### Run Tests Locally
 
-- Achieved coverage: **72.79%**
-- Required coverage target: 60%
-- Static analysis: No issues found
-- Automated tests: All passing
-
-## Continuous Integration
-
-GitHub Actions automatically performs:
-
-1. Flutter environment setup
-2. Dependency installation
-3. Flutter static analysis
-4. Automated testing with coverage
-5. Coverage report artifact upload
-
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/TCO4/TMA3084_G02_97306_Hotel_Reservation_App.git
-```
-
-Navigate into the project:
-
-```bash
-cd TMA3084_G02_97306_Hotel_Reservation_App
-```
-
-Install dependencies:
+Install project dependencies:
 
 ```bash
 flutter pub get
 ```
 
-Run the application:
+Run static analysis:
 
 ```bash
-flutter run
+flutter analyze
 ```
 
 Run automated tests:
@@ -103,12 +103,57 @@ Run automated tests:
 flutter test
 ```
 
-Generate coverage:
+Generate code coverage:
 
 ```bash
 flutter test --coverage
 ```
 
----
+The coverage report is generated at:
 
-Developed as part of TMA3084 Software Engineering Laboratory.
+```text
+coverage/lcov.info
+```
+
+## Continuous Integration (CI/CD)
+
+GitHub Actions is configured to automatically perform quality checks whenever changes are pushed to the `main` branch or a pull request is created.
+
+The workflow performs the following steps:
+
+1. Check out the repository.
+2. Set up the specified Flutter version.
+3. Install project dependencies.
+4. Run Flutter static analysis.
+5. Execute automated tests with coverage.
+6. Upload the LCOV coverage report as a workflow artifact.
+
+Workflow configuration:
+
+```text
+.github/workflows/ci.yml
+```
+
+## GitHub Repository
+
+[Hotel Reservation App — Source Code](https://github.com/TCO4/TMA3084_G02_97306_Hotel_Reservation_App)
+
+## GitHub Releases
+
+[View Project Releases](https://github.com/TCO4/TMA3084_G02_97306_Hotel_Reservation_App/releases)
+
+## Known Limitations
+
+- Booking information is not permanently stored in a database.
+- The application currently demonstrates the booking flow and room selection interface.
+- No external payment gateway or hotel management backend is integrated.
+
+## Author
+
+**Bruce anak Ini**
+
+Matrix Number: 97306
+
+Group: G02
+
+TMA3084 Software Engineering Laboratory

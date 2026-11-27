@@ -122,9 +122,14 @@ class _BookingFormPageState extends State<BookingFormPage> {
                 padding: const EdgeInsets.all(28),
                 child: Form(
                   key: _formKey,
-                  autovalidateMode: AutovalidateMode.disabled,
+
+                  // AC5: Revalidate fields as the user edits them.
+                  autovalidateMode:
+                      AutovalidateMode.onUserInteraction,
+
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment:
+                        CrossAxisAlignment.stretch,
                     children: [
                       // Hotel header
                       const Icon(
@@ -170,7 +175,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         controller: _nameController,
                         decoration: const InputDecoration(
                           labelText: 'Guest name',
-                          prefixIcon: Icon(Icons.person_outline),
+                          prefixIcon:
+                              Icon(Icons.person_outline),
                           border: OutlineInputBorder(),
                         ),
                         validator: validateName,
@@ -182,7 +188,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         keyboardType: TextInputType.phone,
                         decoration: const InputDecoration(
                           labelText: 'Phone number',
-                          prefixIcon: Icon(Icons.phone_outlined),
+                          prefixIcon:
+                              Icon(Icons.phone_outlined),
                           border: OutlineInputBorder(),
                         ),
                         validator: validatePhone,
@@ -202,7 +209,9 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
                       OutlinedButton.icon(
                         onPressed: _pickDate,
-                        icon: const Icon(Icons.calendar_month),
+                        icon: const Icon(
+                          Icons.calendar_month,
+                        ),
                         label: Text(
                           _checkIn == null
                               ? 'Choose check-in date'
@@ -215,7 +224,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
                             52,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius:
+                                BorderRadius.circular(14),
                           ),
                         ),
                       ),
@@ -296,7 +306,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
                       // Animation 1: Room selection transition
                       AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
+                        duration:
+                            const Duration(milliseconds: 300),
                         transitionBuilder: (child, animation) {
                           return FadeTransition(
                             opacity: animation,
@@ -331,14 +342,16 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
                       // Animation 2: Breakfast selection
                       AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
+                        duration:
+                            const Duration(milliseconds: 300),
                         curve: Curves.easeInOut,
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: _breakfast
                               ? const Color(0xFFE0F5F3)
                               : Colors.white,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius:
+                              BorderRadius.circular(14),
                           border: Border.all(
                             color: _breakfast
                                 ? const Color(0xFF16A6A1)
@@ -396,7 +409,9 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
                       if (_policyError != null)
                         Padding(
-                          padding: const EdgeInsets.only(left: 12),
+                          padding: const EdgeInsets.only(
+                            left: 12,
+                          ),
                           child: Text(
                             _policyError!,
                             style: errorStyle,
@@ -405,10 +420,12 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
                       const SizedBox(height: 20),
 
-                      // Reserve button - original test-compatible label
+                      // Reserve button
                       FilledButton.icon(
                         onPressed: _submit,
-                        icon: const Icon(Icons.check_circle_outline),
+                        icon: const Icon(
+                          Icons.check_circle_outline,
+                        ),
                         label: const Text('Reserve'),
                       ),
                     ],
