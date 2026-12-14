@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import 'room_type.dart';
 
 class RoomListPage extends StatefulWidget {
@@ -36,9 +36,7 @@ class _RoomListPageState extends State<RoomListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Choose Your Room'),
-      ),
+      appBar: AppBar(title: const Text('Choose Your Room')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

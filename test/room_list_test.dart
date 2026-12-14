@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hotel_reservation_app/room_list_page.dart';
@@ -24,8 +23,7 @@ void main() {
       expect(find.text('Family Room'), findsOneWidget);
     });
 
-    testWidgets('Displays booking details and preferred room',
-        (tester) async {
+    testWidgets('Displays booking details and preferred room', (tester) async {
       await tester.pumpWidget(createTestApp());
 
       expect(find.text('2 guests'), findsOneWidget);

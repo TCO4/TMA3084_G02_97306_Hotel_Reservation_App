@@ -1,11 +1,6 @@
-
 import 'package:flutter/material.dart';
 
-enum RoomPreference {
-  single,
-  double,
-  family,
-}
+enum RoomPreference { single, double, family }
 
 class RoomType {
   final RoomPreference preference;
@@ -43,8 +38,7 @@ List<RoomType> buildRooms(RoomPreference preferred) {
       preference: RoomPreference.family,
       name: 'Family Room',
       icon: Icons.family_restroom,
-      description:
-          'Four guests, two beds, living area. RM 260 per night.',
+      description: 'Four guests, two beds, living area. RM 260 per night.',
       isExpanded: preferred == RoomPreference.family,
     ),
   ];

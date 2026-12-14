@@ -1,13 +1,33 @@
 
 import 'package:flutter/material.dart';
-import 'booking_form_page.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 
-void main() {
+import 'booking_form_page.dart';
+import 'firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // Firebase App Check for local Chrome development
+  await FirebaseAppCheck.instance.activate(
+    providerWeb: WebDebugProvider(),
+  );
+
   runApp(const HotelReservationApp());
 }
 
 class HotelReservationApp extends StatelessWidget {
-  const HotelReservationApp({super.key});
+  final bool testMode;
+
+  const HotelReservationApp({
+    super.key,
+    this.testMode = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,19 +37,15 @@ class HotelReservationApp extends StatelessWidget {
     return MaterialApp(
       title: 'Hotel Reservation App',
       debugShowCheckedModeBanner: false,
-
       theme: ThemeData(
         useMaterial3: true,
-
         colorScheme: ColorScheme.fromSeed(
           seedColor: teal,
           primary: navyBlue,
           secondary: teal,
           surface: Colors.white,
         ),
-
         scaffoldBackgroundColor: const Color(0xFFF3F6F9),
-
         appBarTheme: const AppBarTheme(
           backgroundColor: navyBlue,
           foregroundColor: Colors.white,
@@ -41,7 +57,6 @@ class HotelReservationApp extends StatelessWidget {
             color: Colors.white,
           ),
         ),
-
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Colors.white,
@@ -67,7 +82,6 @@ class HotelReservationApp extends StatelessWidget {
             vertical: 18,
           ),
         ),
-
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
             backgroundColor: navyBlue,
@@ -83,8 +97,7 @@ class HotelReservationApp extends StatelessWidget {
           ),
         ),
       ),
-
-      home: const BookingFormPage(),
+      home: BookingFormPage(testMode: testMode),
     );
   }
 }
