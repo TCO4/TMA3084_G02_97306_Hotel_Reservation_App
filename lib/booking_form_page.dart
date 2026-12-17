@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'ai_screen.dart';
+import 'map_screen.dart';
 import 'room_list_page.dart';
 import 'room_type.dart';
 import 'validators.dart';
@@ -22,7 +23,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
-
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -191,6 +191,15 @@ class _BookingFormPageState extends State<BookingFormPage> {
     );
   }
 
+  void _openStoreFinder() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => const MapScreen(),
+      ),
+    );
+  }
+
   Widget _buildAuthenticationScreen() {
     return Scaffold(
       appBar: AppBar(title: const Text('Hotel Reservation App')),
@@ -234,7 +243,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                       style: TextStyle(color: Colors.grey.shade600),
                     ),
                     const SizedBox(height: 28),
-
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -244,7 +252,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                       ),
                     ),
                     const SizedBox(height: 16),
-
                     TextField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
@@ -265,7 +272,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         ),
                       ),
                     ),
-
                     if (_authError != null) ...[
                       const SizedBox(height: 14),
                       Text(
@@ -276,11 +282,10 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         ),
                       ),
                     ],
-
                     const SizedBox(height: 24),
-
                     FilledButton(
-                      onPressed: _isAuthenticating ? null : _authenticate,
+                      onPressed:
+                          _isAuthenticating ? null : _authenticate,
                       child: _isAuthenticating
                           ? const SizedBox(
                               height: 22,
@@ -292,9 +297,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
                             )
                           : Text(_isRegistering ? 'Register' : 'Sign In'),
                     ),
-
                     const SizedBox(height: 12),
-
                     TextButton(
                       onPressed: _isAuthenticating
                           ? null
@@ -336,6 +339,11 @@ class _BookingFormPageState extends State<BookingFormPage> {
             icon: const Icon(Icons.auto_awesome),
           ),
           IconButton(
+            tooltip: 'Store Finder',
+            onPressed: _openStoreFinder,
+            icon: const Icon(Icons.map_outlined),
+          ),
+          IconButton(
             tooltip: 'Sign out',
             onPressed: _signOut,
             icon: const Icon(Icons.logout),
@@ -368,7 +376,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         color: Color(0xFF16A6A1),
                       ),
                       const SizedBox(height: 12),
-
                       const Text(
                         'Welcome to Your Stay',
                         textAlign: TextAlign.center,
@@ -379,7 +386,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         ),
                       ),
                       const SizedBox(height: 6),
-
                       Text(
                         'Complete the details below to reserve your room.',
                         textAlign: TextAlign.center,
@@ -389,7 +395,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         ),
                       ),
                       const SizedBox(height: 28),
-
                       const Text(
                         'Guest Information',
                         style: TextStyle(
@@ -399,7 +404,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         ),
                       ),
                       const SizedBox(height: 14),
-
                       TextFormField(
                         controller: _nameController,
                         decoration: const InputDecoration(
@@ -410,7 +414,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         validator: validateName,
                       ),
                       const SizedBox(height: 16),
-
                       TextFormField(
                         controller: _phoneController,
                         keyboardType: TextInputType.phone,
@@ -422,7 +425,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         validator: validatePhone,
                       ),
                       const SizedBox(height: 28),
-
                       const Text(
                         'Reservation Details',
                         style: TextStyle(
@@ -432,7 +434,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                         ),
                       ),
                       const SizedBox(height: 14),
-
                       OutlinedButton.icon(
                         onPressed: _pickDate,
                         icon: const Icon(Icons.calendar_month),
@@ -449,20 +450,16 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           ),
                         ),
                       ),
-
                       if (_dateError != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 6, left: 12),
                           child: Text(_dateError!, style: errorStyle),
                         ),
-
                       const SizedBox(height: 22),
-
                       Text(
                         'Number of guests: ${_guests.round()}',
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
-
                       Slider(
                         value: _guests,
                         min: 1,
@@ -475,15 +472,12 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           });
                         },
                       ),
-
                       const SizedBox(height: 12),
-
                       const Text(
                         'Preferred Room Type',
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 10),
-
                       SegmentedButton<RoomPreference>(
                         segments: const [
                           ButtonSegment(
@@ -509,9 +503,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           });
                         },
                       ),
-
                       const SizedBox(height: 12),
-
                       AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
                         transitionBuilder: (child, animation) {
@@ -540,9 +532,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 18),
-
                       AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         curve: Curves.easeInOut,
@@ -585,9 +575,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 12),
-
                       CheckboxListTile(
                         title: const Text('I accept the hotel policy'),
                         value: _accepted,
@@ -600,15 +588,12 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           });
                         },
                       ),
-
                       if (_policyError != null)
                         Padding(
                           padding: const EdgeInsets.only(left: 12),
                           child: Text(_policyError!, style: errorStyle),
                         ),
-
                       const SizedBox(height: 20),
-
                       FilledButton.icon(
                         onPressed: _submit,
                         icon: const Icon(Icons.check_circle_outline),
