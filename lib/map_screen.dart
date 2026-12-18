@@ -33,6 +33,9 @@ class _MapScreenState extends State<MapScreen> {
     1.46520,
     110.42762,
   );
+  static const String _locationPermissionMessage =
+      'Location permission is disabled. '
+      'Enable it in your device settings to use your current location.';
 
   @override
   void initState() {
@@ -66,14 +69,11 @@ class _MapScreenState extends State<MapScreen> {
       }
 
       if (permission == LocationPermission.denied) {
-        throw Exception('Location permission was denied.');
+        throw Exception(_locationPermissionMessage);
       }
 
       if (permission == LocationPermission.deniedForever) {
-        throw Exception(
-          'Location permission is permanently denied. '
-          'Enable it in your device settings.',
-        );
+        throw Exception(_locationPermissionMessage);
       }
 
       final position = await Geolocator.getCurrentPosition();
