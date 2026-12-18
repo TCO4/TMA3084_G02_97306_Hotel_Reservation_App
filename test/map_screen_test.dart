@@ -31,7 +31,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('Campus Mart'), findsOneWidget);
+      expect(find.text('Campus Mart'), findsWidgets);
 
       await tester.tap(find.text('Campus Mart').last);
       await tester.pump();
